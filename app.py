@@ -90,13 +90,21 @@ def _compute_distance(
             new_name = f"Distancia_{col}"
             df_res[new_name] = df_res[col].diff().abs()
         log.info("Distâncias Manhattan calculadas.")
-    elif metric == "Euclidiana":
+    #elif metric == "Euclidiana":
         # diferença quadrática entre linhas consecutivas nas colunas selecionadas
+        """
         diff_sq = np.zeros(len(df_res))
         for col in cols:
             diff_sq += df_res[col].diff().fillna(0) ** 2
         df_res["Distancia_Euclidiana"] = np.sqrt(diff_sq)
         log.info("Distância Euclidiana calculada.")
+        """
+        elif metric == "Euclidiana":
+    for col in cols:
+        new_name = f"Distancia_Euclidiana_{col}"
+        df_res[new_name] = df_res[col].diff().abs()
+
+    log.info("Distâncias calculadas separadamente para cada coluna.")
     else:
         raise ValueError("Tipo de métrica desconhecido.")
     return df_res
